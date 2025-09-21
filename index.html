@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenBite - Your Path to Wellness</title>
+    <!-- Google Fonts: Poppins and Lora for a modern, clean look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Favicon and PWA setup -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="manifest" href="manifest.json">
+
+    <!-- CSS Styling -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- HTML Structure -->
+    <!-- The structure of the multi-page website -->
+    <header class="header">
+        <nav class="nav-container">
+            <a href="#" class="logo"><img src="images/logo.png" alt="GreenBite logo"> GreenBite</a>
+            <ul class="nav-links">
+                <li><a href="#" data-page="home-page">Home</a></li>
+                <li><a href="#" data-page="recipes-page">Recipes</a></li>
+                <li><a href="#" data-page="calculator-page">Calculator</a></li>
+                <li><a href="#" data-page="workout-page">Workout</a></li>
+                <li><a href="#" data-page="mindfulness-page">Mindfulness</a></li>
+                <li><a href="#" data-page="contact-page">Contact</a></li>
+            </ul>
+            <div class="hamburger-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Home Page -->
+        <section id="home-page" class="page active">
+            <div class="hero">
+                <p class="slogan" id="slogan-text"></p>
+            </div>
+            
+            <section class="container">
+                <div class="features-grid">
+                    <div class="feature-card card">
+                        <img src="images/Food.png" alt="Food Icon">
+                        <h3>Healthy Recipes</h3>
+                        <p>Discover nutritious and delicious meals to fuel your body.</p>
+                    </div>
+                    <div class="feature-card card">
+                        <img src="images/Workout.png" alt="Workout Icon">
+                        <h3>Workout Plans</h3>
+                        <p>Generate custom workout routines tailored to your needs.</p>
+                    </div>
+                    <div class="feature-card card">
+                        <img src="images/Timer.png" alt="Timer Icon">
+                        <h3>Mindfulness Timer</h3>
+                        <p>Practice mindful breathing to relax and clear your mind.</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="tips-section">
+                <div class="container">
+                    <h2 class="section-title">Health Tip of the Day</h2>
+                    <div class="tip-card" id="daily-tip"></div>
+                </div>
+            </section>
+        </section>
+
+        <!-- Healthy Recipes Page -->
+        <section id="recipes-page" class="page">
+            <div class="container">
+                <h2 class="section-title">Healthy Recipes</h2>
+                <div class="search-filter-container">
+                    <input type="text" id="recipe-search" placeholder="Search by recipe name...">
+                    <select id="recipe-filter">
+                        <option value="all">All Categories</option>
+                    </select>
+                </div>
+                <div id="recipes-container" class="recipes-grid">
+                    <!-- Recipe cards will be injected here by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Calorie Calculator Page -->
+        <section id="calculator-page" class="page">
+            <div class="container">
+                <h2 class="section-title">Calorie & Nutrition Calculator</h2>
+                <div class="calculator-form">
+                    <div class="form-group">
+                        <label for="gender">Gender:</label>
+                        <select id="gender">
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="age">Age (years):</label>
+                        <input type="number" id="age" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="height">Height (cm):</label>
+                        <input type="number" id="height" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="weight">Weight (kg):</label>
+                        <input type="number" id="weight" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="activity-level">Activity Level:</label>
+                        <select id="activity-level">
+                            <option value="1.2">Sedentary</option>
+                            <option value="1.375">Lightly active</option>
+                            <option value="1.55">Moderately active</option>
+                            <option value="1.725">Very active</option>
+                            <option value="1.9">Super active</option>
+                        </select>
+                    </div>
+                    <button class="btn" id="calculate-btn">Calculate</button>
+                    <div id="calculator-results" class="results-section" style="display: none;">
+                        <h3>Your Daily Needs</h3>
+                        <div class="progress-section">
+                            <p class="progress-label">BMR: <span id="bmr-result"></span> kcal</p>
+                            <div class="progress-bar">
+                                <div class="progress-bar-fill" id="bmr-bar"></div>
+                            </div>
+                        </div>
+                        <div class="progress-section">
+                            <p class="progress-label">TDEE: <span id="tdee-result"></span> kcal</p>
+                            <div class="progress-bar">
+                                <div class="progress-bar-fill" id="tdee-bar"></div>
+                            </div>
+                        </div>
+                        <h4 style="margin-top: 1.5rem;">Macronutrient Breakdown</h4>
+                        <p class="progress-label">Carbs (50%): <span id="carbs-result"></span> g</p>
+                        <p class="progress-label">Protein (20%): <span id="protein-result"></span> g</p>
+                        <p class="progress-label">Fat (30%): <span id="fat-result"></span> g</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Workout Generator Page -->
+        <section id="workout-page" class="page">
+            <div class="container">
+                <h2 class="section-title">Workout Generator</h2>
+                <div class="workout-generator-form">
+                    <div class="form-group">
+                        <label for="body-part">Body Part:</label>
+                        <select id="body-part">
+                            <option value="all">Full Body</option>
+                            <option value="arms">Arms</option>
+                            <option value="shoulders">Shoulders</option>
+                            <option value="chest">Chest</option>
+                            <option value="back">Back</option>
+                            <option value="legs">Legs</option>
+                            <option value="core">Core</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="equipment">Equipment:</label>
+                        <select id="equipment">
+                            <option value="none">None</option>
+                            <option value="dumbbells">Dumbbells</option>
+                            <option value="barbell">Barbell</option>
+                        </select>
+                    </div>
+                    <button class="btn" id="generate-workout-btn">Generate Workout</button>
+                    <div id="workout-plan" class="workout-plan" style="display: none;">
+                        <h3>Your Workout Plan</h3>
+                        <div id="workout-list"></div>
+                        <div id="timer-display" class="countdown-timer"></div>
+                        <button class="btn" id="start-workout-btn" style="display:none;">Start Workout
+                            </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mindfulness Page -->
+        <section id="mindfulness-page" class="page">
+            <div class="container breathing-container">
+                <h2 class="section-title">Mindful Breathing</h2>
+                <p>Choose a duration and click Start.</p>
+                <div class="timer-buttons">
+                    <button class="btn btn-secondary" data-time="60">1 min</button>
+                    <button class="btn btn-secondary" data-time="300">5 min</button>
+                    <button class="btn btn-secondary" data-time="600">10 min</button>
+                </div>
+                <div class="breathing-circle" id="breathing-circle"></div>
+                <div class="timer-display" id="mindful-timer-display">00:00</div>
+                <div style="margin-top: 2rem;">
+                    <button class="btn" id="start-breathing-btn" style="display:none;">Start</button>
+                    <button class="btn" id="stop-breathing-btn" style="display:none;">Stop</button>
+                    <button class="btn" id="toggle-sound-btn">Toggle Sound</button>
+                </div>
+                <div style="margin-top: 1rem;">
+                    <p>Sessions Completed: <span id="session-count">0</span></p>
+                </div>
+            </div>
+            <audio id="ambient-sound" src="sounds/ambient-pads-loop-296968.mp3" loop></audio>
+        </section>
+        
+        <!-- Contact & Feedback Page -->
+        <section id="contact-page" class="page">
+            <div class="container">
+                <h2 class="section-title">Contact Us</h2>
+                <form id="contact-form" class="contact-form">
+                    <div class="form-group">
+                        <label for="name">Name:</label>
+                        <input type="text" id="name" required>
+                        <div class="error-message" id="name-error"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" required>
+                        <div class="error-message" id="email-error"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message:</label>
+                        <textarea id="message" rows="5" required></textarea>
+                        <div class="error-message" id="message-error"></div>
+                    </div>
+                    <button class="btn" type="submit">Send Feedback</button>
+                    <div id="form-message" style="margin-top: 1rem; color: var(--secondary-color); font-weight: 600;"></div>
+                </form>
+                <div id="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.765612991563!2d79.85865397350729!3d6.9186006184489734!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae2596d3cb8fe07%3A0x2b0ae2edd563a661!2sAsia%20Pacific%20Institute%20of%20Information%20Technology%20(APIIT)!5e0!3m2!1sen!2slk!4v1757597370181!5m2!1sen!2slk" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+                <div class="faq-accordion" style="margin-top: 2rem;">
+                    <h2 class="section-title">FAQ</h2>
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <h4>What is GreenBite?</h4>
+                            <span>+</span>
+                        </div>
+                        <div class="accordion-content">
+                            <p>GreenBite is a wellness brand focused on promoting a healthy lifestyle through balanced nutrition, regular exercise, and mindfulness.</p>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <h4>How can I find recipes?</h4>
+                            <span>+</span>
+                        </div>
+                        <div class="accordion-content">
+                            <p>Our recipes page allows you to browse, search, and filter a variety of healthy recipes. Simply click on a recipe card to view the full details.</p>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <h4>Is the workout generator customizable?</h4>
+                            <span>+</span>
+                        </div>
+                        <div class="accordion-content">
+                            <p>Yes, you can choose a specific body part and the equipment you have available to generate a personalized workout plan.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal for Recipe Details -->
+    <div id="recipe-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <div id="modal-recipe-details">
+                <!-- Recipe details will be dynamically added here -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 GreenBite. All rights reserved.</p>
+            <form id="newsletter-form" class="newsletter-form">
+                <input type="email" id="newsletter-email" placeholder="Enter your email" required>
+                <button class="btn" type="submit">Subscribe</button>
+            </form>
+        </div>
+    </footer>
+
+    <!-- JavaScript Logic -->
+     <script src="scripts.js"></script> 
+</body>
+</html>
